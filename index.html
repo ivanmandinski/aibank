@@ -3,25 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Банков Консултант | Кредитен Съветник</title>
+    <title>КредитПлюс | AI Банков Консултант</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
                         bank: {
-                            primary: '#1e3a5f',
-                            secondary: '#2563eb',
-                            accent: '#3b82f6',
-                            light: '#eff6ff',
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e3a5f',
+                            900: '#0f172a',
                             gold: '#d4af37',
                         }
                     }
@@ -31,215 +34,176 @@
     </script>
     <style>
         [x-cloak] { display: none !important; }
-
-        .chat-bubble {
-            animation: fadeIn 0.3s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .typing-indicator span {
-            animation: blink 1.4s infinite both;
-        }
-
-        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
-        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
-
-        @keyframes blink {
-            0%, 60%, 100% { opacity: 0.3; }
-            30% { opacity: 1; }
-        }
-
-        .gradient-bg {
-            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
-        }
-
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-        }
+        .gradient-text { background: linear-gradient(135deg, #2563eb 0%, #1e3a5f 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-gradient { background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #3b82f6 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); }
+        .blob { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; animation: blob 8s ease-in-out infinite; }
+        @keyframes blob { 0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; } 50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; } }
+        .float { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .typing span { animation: blink 1.4s infinite both; }
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
     </style>
 </head>
-<body class="font-sans bg-gray-50 min-h-screen" x-data="bankConsultant()">
+<body class="font-sans bg-white" x-data="{ mobileMenu: false, chatOpen: false, activeFaq: null }">
 
-    <!-- Header -->
-    <header class="gradient-bg text-white shadow-lg sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 py-4">
-            <div class="flex items-center justify-between">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
                 <div class="flex items-center space-x-3">
-                    <!-- Bank Logo -->
-                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md">
-                        <svg class="w-8 h-8 text-bank-primary" fill="currentColor" viewBox="0 0 24 24">
+                    <div class="w-12 h-12 bg-gradient-to-br from-bank-600 to-bank-800 rounded-xl flex items-center justify-center shadow-lg">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 2L2 7v2h20V7L12 2zm0 2.5L18.5 7h-13L12 4.5zM4 11v8h2v-8H4zm14 0v8h2v-8h-2zm-7 0v8h2v-8h-2zm-3.5 0v8h2v-8h-2zm7 0v8h2v-8h-2zM2 21h20v2H2v-2z"/>
                         </svg>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold">AI Банков Консултант</h1>
-                        <p class="text-blue-200 text-sm">Вашият личен кредитен съветник</p>
+                        <span class="text-2xl font-bold gradient-text">КредитПлюс</span>
+                        <span class="block text-xs text-gray-500 -mt-1">AI Банков Консултант</span>
                     </div>
                 </div>
-                <div class="flex items-center space-x-4">
-                    <div class="hidden md:flex items-center space-x-2 bg-white/10 rounded-full px-4 py-2">
-                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                        <span class="text-sm">Онлайн 24/7</span>
-                    </div>
-                    <button @click="resetChat()" class="p-2 hover:bg-white/10 rounded-lg transition-colors" title="Нов разговор">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                        </svg>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-bank-600 font-medium transition-colors">Начало</a>
+                    <a href="#services" class="text-gray-700 hover:text-bank-600 font-medium transition-colors">Услуги</a>
+                    <a href="#credits" class="text-gray-700 hover:text-bank-600 font-medium transition-colors">Кредити</a>
+                    <a href="#how-it-works" class="text-gray-700 hover:text-bank-600 font-medium transition-colors">Как работи</a>
+                    <a href="#testimonials" class="text-gray-700 hover:text-bank-600 font-medium transition-colors">Отзиви</a>
+                    <a href="#faq" class="text-gray-700 hover:text-bank-600 font-medium transition-colors">Въпроси</a>
+                    <a href="#contact" class="text-gray-700 hover:text-bank-600 font-medium transition-colors">Контакти</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <button class="px-5 py-2.5 text-bank-600 font-medium hover:bg-bank-50 rounded-xl transition-colors">Вход</button>
+                    <button class="px-6 py-2.5 bg-gradient-to-r from-bank-600 to-bank-700 text-white font-medium rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
+                        Кандидатствай
                     </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button @click="mobileMenu = !mobileMenu" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path x-show="!mobileMenu" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path x-show="mobileMenu" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenu" x-cloak class="lg:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-bank-600">Начало</a>
+                <a href="#services" class="block py-2 text-gray-700 hover:text-bank-600">Услуги</a>
+                <a href="#credits" class="block py-2 text-gray-700 hover:text-bank-600">Кредити</a>
+                <a href="#how-it-works" class="block py-2 text-gray-700 hover:text-bank-600">Как работи</a>
+                <a href="#testimonials" class="block py-2 text-gray-700 hover:text-bank-600">Отзиви</a>
+                <a href="#faq" class="block py-2 text-gray-700 hover:text-bank-600">Въпроси</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-bank-600">Контакти</a>
+                <div class="pt-4 flex flex-col space-y-2">
+                    <button class="py-2.5 text-bank-600 font-medium border border-bank-200 rounded-xl">Вход</button>
+                    <button class="py-2.5 bg-bank-600 text-white font-medium rounded-xl">Кандидатствай</button>
                 </div>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <main class="max-w-6xl mx-auto px-4 py-6">
-        <div class="grid lg:grid-cols-3 gap-6">
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen hero-gradient overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-white/10 blob"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-white/5 blob" style="animation-delay: -4s;"></div>
+            <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-bank-gold/10 rounded-full blur-3xl"></div>
+        </div>
 
-            <!-- Left Sidebar - Credit Types -->
-            <div class="lg:col-span-1 space-y-4">
-                <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
-                    <h2 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
-                        <svg class="w-5 h-5 mr-2 text-bank-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                        </svg>
-                        Видове кредити
-                    </h2>
-                    <div class="space-y-2">
-                        <template x-for="(credit, index) in creditTypes" :key="index">
-                            <button
-                                @click="selectCreditType(credit)"
-                                :class="selectedCredit?.name === credit.name ? 'bg-bank-light border-bank-secondary text-bank-primary' : 'bg-gray-50 border-transparent hover:bg-gray-100'"
-                                class="w-full text-left p-4 rounded-xl border-2 transition-all duration-200"
-                            >
-                                <div class="flex items-center space-x-3">
-                                    <div :class="selectedCredit?.name === credit.name ? 'bg-bank-secondary text-white' : 'bg-gray-200 text-gray-600'" class="w-10 h-10 rounded-lg flex items-center justify-center">
-                                        <span x-html="credit.icon"></span>
-                                    </div>
-                                    <div>
-                                        <div class="font-medium text-gray-800" x-text="credit.name"></div>
-                                        <div class="text-xs text-gray-500" x-text="credit.rate"></div>
-                                    </div>
-                                </div>
-                            </button>
-                        </template>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32">
+            <div class="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+                <!-- Left Content -->
+                <div class="text-white space-y-8">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md rounded-full px-4 py-2">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-sm">AI консултант на линия 24/7</span>
+                    </div>
+
+                    <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                        Вашият личен
+                        <span class="text-bank-gold">AI банков</span>
+                        консултант
+                    </h1>
+
+                    <p class="text-xl text-blue-100 max-w-lg">
+                        Получете персонализирани кредитни решения за секунди. Без чакане, без бюрокрация, без стрес.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button @click="chatOpen = true" class="group px-8 py-4 bg-white text-bank-800 font-semibold rounded-2xl shadow-2xl hover:shadow-3xl transition-all hover:-translate-y-1 flex items-center justify-center space-x-2">
+                            <span>Започни разговор</span>
+                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </button>
+                        <button class="px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-2xl hover:bg-white/10 transition-all flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Как работи?</span>
+                        </button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-8 pt-8 border-t border-white/20">
+                        <div>
+                            <div class="text-4xl font-bold">50K+</div>
+                            <div class="text-blue-200 text-sm">Доволни клиенти</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold">98%</div>
+                            <div class="text-blue-200 text-sm">Одобрени заявки</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold">24ч</div>
+                            <div class="text-blue-200 text-sm">Бързо одобрение</div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Quick Info Card -->
-                <div class="bg-gradient-to-br from-bank-primary to-bank-secondary rounded-2xl shadow-lg p-6 text-white">
-                    <h3 class="font-semibold mb-3 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        Бърза информация
-                    </h3>
-                    <ul class="space-y-2 text-sm text-blue-100">
-                        <li class="flex items-start">
-                            <svg class="w-4 h-4 mr-2 mt-0.5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                            </svg>
-                            Одобрение до 24 часа
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-4 h-4 mr-2 mt-0.5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                            </svg>
-                            Без скрити такси
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-4 h-4 mr-2 mt-0.5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                            </svg>
-                            Гъвкави условия
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-4 h-4 mr-2 mt-0.5 text-green-300" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                            </svg>
-                            Онлайн кандидатстване
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Current Step Indicator -->
-                <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100" x-show="currentStep > 0">
-                    <h3 class="font-semibold text-gray-800 mb-4">Етап на процеса</h3>
-                    <div class="space-y-3">
-                        <template x-for="(step, index) in steps" :key="index">
-                            <div class="flex items-center space-x-3">
-                                <div
-                                    :class="{
-                                        'bg-green-500 text-white': index < currentStep,
-                                        'bg-bank-secondary text-white ring-4 ring-bank-light': index === currentStep,
-                                        'bg-gray-200 text-gray-400': index > currentStep
-                                    }"
-                                    class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-all duration-300"
-                                >
-                                    <template x-if="index < currentStep">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                                        </svg>
-                                    </template>
-                                    <template x-if="index >= currentStep">
-                                        <span x-text="index + 1"></span>
-                                    </template>
-                                </div>
-                                <span
-                                    :class="index <= currentStep ? 'text-gray-800' : 'text-gray-400'"
-                                    class="text-sm font-medium"
-                                    x-text="step"
-                                ></span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Main Chat Area -->
-            <div class="lg:col-span-2">
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col h-[700px]">
-
-                    <!-- Chat Header -->
-                    <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-                        <div class="flex items-center space-x-3">
+                <!-- Right Content - Chat Preview -->
+                <div class="relative float">
+                    <div class="bg-white rounded-3xl shadow-2xl p-6 max-w-md mx-auto">
+                        <div class="flex items-center space-x-3 pb-4 border-b">
                             <div class="relative">
-                                <div class="w-12 h-12 bg-gradient-to-br from-bank-primary to-bank-secondary rounded-xl flex items-center justify-center">
-                                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="w-12 h-12 bg-gradient-to-br from-bank-600 to-bank-800 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                     </svg>
                                 </div>
                                 <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></span>
                             </div>
                             <div>
-                                <h3 class="font-semibold text-gray-800">Мария - AI Консултант</h3>
-                                <p class="text-sm text-green-600">Готова да помогна</p>
+                                <h4 class="font-semibold text-gray-800">Мария - AI Консултант</h4>
+                                <p class="text-sm text-green-600">Онлайн</p>
                             </div>
                         </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-xs text-gray-400">Powered by AI</span>
-                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                        </div>
-                    </div>
 
-                    <!-- Chat Messages -->
-                    <div class="flex-1 overflow-y-auto p-6 space-y-4" id="chatMessages" x-ref="chatMessages">
-                        <template x-for="(message, index) in messages" :key="index">
-                            <div class="chat-bubble" :class="message.sender === 'bot' ? 'flex justify-start' : 'flex justify-end'">
-                                <div :class="message.sender === 'bot' ? 'bg-gray-100 text-gray-800 rounded-2xl rounded-tl-md' : 'bg-bank-secondary text-white rounded-2xl rounded-tr-md'" class="max-w-[80%] px-5 py-3 shadow-sm">
-                                    <p class="text-sm leading-relaxed whitespace-pre-line" x-text="message.text"></p>
-                                    <span class="text-xs opacity-60 mt-1 block" x-text="message.time"></span>
-                                </div>
+                        <div class="py-6 space-y-4">
+                            <div class="bg-gray-100 rounded-2xl rounded-tl-md px-4 py-3 max-w-[85%]">
+                                <p class="text-sm text-gray-700">Здравейте! Как мога да ви помогна днес?</p>
                             </div>
-                        </template>
-
-                        <!-- Typing Indicator -->
-                        <div x-show="isTyping" class="flex justify-start chat-bubble">
-                            <div class="bg-gray-100 rounded-2xl rounded-tl-md px-5 py-4">
-                                <div class="typing-indicator flex space-x-1">
+                            <div class="bg-bank-600 text-white rounded-2xl rounded-tr-md px-4 py-3 max-w-[85%] ml-auto">
+                                <p class="text-sm">Интересувам се от кредит за жилище</p>
+                            </div>
+                            <div class="bg-gray-100 rounded-2xl rounded-tl-md px-4 py-3 max-w-[85%]">
+                                <p class="text-sm text-gray-700">Чудесно! Ще ви помогна да намерите най-добрата оферта. Каква сума ви интересува?</p>
+                            </div>
+                            <div class="bg-gray-100 rounded-2xl rounded-tl-md px-4 py-3 inline-flex">
+                                <div class="typing flex space-x-1">
                                     <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
                                     <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
                                     <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
@@ -247,350 +211,775 @@
                             </div>
                         </div>
 
-                        <!-- Quick Actions -->
-                        <div x-show="quickActions.length > 0 && !isTyping" class="flex flex-wrap gap-2 mt-4">
-                            <template x-for="(action, index) in quickActions" :key="index">
-                                <button
-                                    @click="handleQuickAction(action)"
-                                    class="px-4 py-2 bg-bank-light text-bank-primary rounded-full text-sm font-medium hover:bg-bank-secondary hover:text-white transition-all duration-200 border border-bank-secondary/20"
-                                    x-text="action"
-                                ></button>
-                            </template>
-                        </div>
-                    </div>
-
-                    <!-- Input Area -->
-                    <div class="p-4 border-t border-gray-100">
-                        <form @submit.prevent="sendMessage()" class="flex items-end space-x-3">
-                            <div class="flex-1 relative">
-                                <textarea
-                                    x-model="userInput"
-                                    @keydown.enter.prevent="if (!$event.shiftKey) sendMessage()"
-                                    placeholder="Напишете вашето съобщение..."
-                                    rows="1"
-                                    class="w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-bank-secondary focus:border-transparent resize-none transition-all duration-200"
-                                    :disabled="isTyping"
-                                ></textarea>
-                            </div>
-                            <button
-                                type="submit"
-                                :disabled="!userInput.trim() || isTyping"
-                                :class="userInput.trim() && !isTyping ? 'bg-bank-secondary hover:bg-bank-primary' : 'bg-gray-300 cursor-not-allowed'"
-                                class="p-3 rounded-xl text-white transition-all duration-200 flex-shrink-0"
-                            >
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="flex items-center space-x-3">
+                            <input type="text" placeholder="Напишете съобщение..." class="flex-1 px-4 py-3 bg-gray-100 rounded-xl text-sm focus:outline-none">
+                            <button class="p-3 bg-bank-600 text-white rounded-xl">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
                                 </svg>
                             </button>
-                        </form>
-                        <p class="text-xs text-gray-400 mt-2 text-center">
-                            Натиснете Enter за изпращане • Shift + Enter за нов ред
-                        </p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Elements -->
+                    <div class="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-4 flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Одобрен!</p>
+                            <p class="text-xs text-gray-500">преди 2 мин</p>
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 bg-bank-200 rounded-full border-2 border-white"></div>
+                                <div class="w-8 h-8 bg-bank-300 rounded-full border-2 border-white"></div>
+                                <div class="w-8 h-8 bg-bank-400 rounded-full border-2 border-white"></div>
+                            </div>
+                            <p class="text-sm text-gray-600">+2.3K този месец</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </main>
+
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-bank-600 font-semibold text-sm uppercase tracking-wider">Нашите услуги</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mt-4">Защо да изберете нас?</h2>
+                <p class="text-xl text-gray-600 mt-4">Комбинираме най-новите AI технологии с експертен банков опит</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-14 h-14 bg-bank-100 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-bank-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Мигновен отговор</h3>
+                    <p class="text-gray-600">AI консултантът отговаря веднага, без чакане и опашки.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">100% Сигурност</h3>
+                    <p class="text-gray-600">Банково ниво на защита на данните и криптиране.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Умни препоръки</h3>
+                    <p class="text-gray-600">AI анализира нуждите ви и предлага най-добрите оферти.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">24/7 Достъпност</h3>
+                    <p class="text-gray-600">Получете помощ по всяко време, дори в неработно време.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credit Products Section -->
+    <section id="credits" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-bank-600 font-semibold text-sm uppercase tracking-wider">Кредитни продукти</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mt-4">Намерете подходящия кредит</h2>
+                <p class="text-xl text-gray-600 mt-4">Изберете от нашите конкурентни кредитни решения</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Consumer Credit -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-bank-500 to-bank-600"></div>
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-bank-100 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-bank-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Потребителски кредит</h3>
+                        <p class="text-gray-600 mb-6">За всички ваши нужди - ремонт, пътуване, образование или непредвидени разходи.</p>
+
+                        <div class="space-y-3 mb-8">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Сума</span>
+                                <span class="font-semibold">500 - 50,000 лв.</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Срок</span>
+                                <span class="font-semibold">3 - 84 месеца</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Лихва от</span>
+                                <span class="font-semibold text-bank-600">6.9% годишно</span>
+                            </div>
+                        </div>
+
+                        <button @click="chatOpen = true" class="w-full py-4 bg-bank-600 text-white font-semibold rounded-xl hover:bg-bank-700 transition-colors">
+                            Научи повече
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mortgage -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 relative">
+                    <div class="absolute top-6 right-6 bg-bank-gold text-white text-xs font-bold px-3 py-1 rounded-full">Популярен</div>
+                    <div class="h-3 bg-gradient-to-r from-bank-gold to-yellow-500"></div>
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-bank-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Ипотечен кредит</h3>
+                        <p class="text-gray-600 mb-6">Осъществете мечтата си за собствен дом с най-ниските лихви на пазара.</p>
+
+                        <div class="space-y-3 mb-8">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Сума</span>
+                                <span class="font-semibold">10,000 - 500,000 лв.</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Срок</span>
+                                <span class="font-semibold">до 35 години</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Лихва от</span>
+                                <span class="font-semibold text-bank-gold">2.9% годишно</span>
+                            </div>
+                        </div>
+
+                        <button @click="chatOpen = true" class="w-full py-4 bg-gradient-to-r from-bank-gold to-yellow-500 text-white font-semibold rounded-xl hover:opacity-90 transition-opacity">
+                            Научи повече
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Auto Credit -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-green-500 to-emerald-600"></div>
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Автокредит</h3>
+                        <p class="text-gray-600 mb-6">Станете собственик на нов или употребяван автомобил бързо и лесно.</p>
+
+                        <div class="space-y-3 mb-8">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Сума</span>
+                                <span class="font-semibold">2,000 - 100,000 лв.</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Срок</span>
+                                <span class="font-semibold">до 96 месеца</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Лихва от</span>
+                                <span class="font-semibold text-green-600">4.5% годишно</span>
+                            </div>
+                        </div>
+
+                        <button @click="chatOpen = true" class="w-full py-4 bg-green-600 text-white font-semibold rounded-xl hover:bg-green-700 transition-colors">
+                            Научи повече
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Business Credit -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-purple-500 to-violet-600"></div>
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Бизнес кредит</h3>
+                        <p class="text-gray-600 mb-6">Развийте бизнеса си с гъвкаво финансиране и подкрепа.</p>
+
+                        <div class="space-y-3 mb-8">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Сума</span>
+                                <span class="font-semibold">5,000 - 500,000 лв.</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Срок</span>
+                                <span class="font-semibold">до 120 месеца</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Лихва от</span>
+                                <span class="font-semibold text-purple-600">5.5% годишно</span>
+                            </div>
+                        </div>
+
+                        <button @click="chatOpen = true" class="w-full py-4 bg-purple-600 text-white font-semibold rounded-xl hover:bg-purple-700 transition-colors">
+                            Научи повече
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Credit Card -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-rose-500 to-pink-600"></div>
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-rose-100 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Кредитна карта</h3>
+                        <p class="text-gray-600 mb-6">Гъвкавост при плащанията с до 45 дни без лихва.</p>
+
+                        <div class="space-y-3 mb-8">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Лимит</span>
+                                <span class="font-semibold">до 30,000 лв.</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Без лихва</span>
+                                <span class="font-semibold">до 45 дни</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Кешбек</span>
+                                <span class="font-semibold text-rose-600">до 2%</span>
+                            </div>
+                        </div>
+
+                        <button @click="chatOpen = true" class="w-full py-4 bg-rose-600 text-white font-semibold rounded-xl hover:bg-rose-700 transition-colors">
+                            Научи повече
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Refinancing -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100">
+                    <div class="h-3 bg-gradient-to-r from-cyan-500 to-teal-600"></div>
+                    <div class="p-8">
+                        <div class="w-16 h-16 bg-cyan-100 rounded-2xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Рефинансиране</h3>
+                        <p class="text-gray-600 mb-6">Обединете кредитите си и намалете месечната вноска.</p>
+
+                        <div class="space-y-3 mb-8">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Спестявания</span>
+                                <span class="font-semibold">до 30%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Обединяване</span>
+                                <span class="font-semibold">до 5 кредита</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">Одобрение</span>
+                                <span class="font-semibold text-cyan-600">до 24 часа</span>
+                            </div>
+                        </div>
+
+                        <button @click="chatOpen = true" class="w-full py-4 bg-cyan-600 text-white font-semibold rounded-xl hover:bg-cyan-700 transition-colors">
+                            Научи повече
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-bank-600 font-semibold text-sm uppercase tracking-wider">Как работи</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mt-4">Три лесни стъпки</h2>
+                <p class="text-xl text-gray-600 mt-4">Получете кредит за минути, не за дни</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Connecting Line -->
+                <div class="hidden md:block absolute top-24 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-bank-200 via-bank-400 to-bank-200"></div>
+
+                <!-- Step 1 -->
+                <div class="relative text-center">
+                    <div class="w-20 h-20 bg-bank-600 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10">
+                        <span class="text-3xl font-bold text-white">1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Разговор с AI</h3>
+                    <p class="text-gray-600">Кажете на нашия AI консултант какво търсите. Той ще зададе няколко въпроса за да разбере нуждите ви.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative text-center">
+                    <div class="w-20 h-20 bg-bank-600 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10">
+                        <span class="text-3xl font-bold text-white">2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Персонална оферта</h3>
+                    <p class="text-gray-600">Получавате персонализирана оферта, съобразена с вашия профил и възможности.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative text-center">
+                    <div class="w-20 h-20 bg-bank-600 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10">
+                        <span class="text-3xl font-bold text-white">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Бързо одобрение</h3>
+                    <p class="text-gray-600">След подаване на документи получавате одобрение до 24 часа и парите са по сметката ви.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <button @click="chatOpen = true" class="px-10 py-4 bg-gradient-to-r from-bank-600 to-bank-700 text-white font-semibold rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 inline-flex items-center space-x-2">
+                    <span>Започни сега</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 bg-bank-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-bank-gold font-semibold text-sm uppercase tracking-wider">Отзиви</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mt-4">Какво казват клиентите</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-blue-100 mb-6">"Невероятно изживяване! AI консултантът ме насочи към най-добрата оферта за ипотечен кредит. Спестих хиляди левове!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-bank-600 rounded-full flex items-center justify-center text-white font-bold">ИП</div>
+                        <div>
+                            <p class="font-semibold text-white">Иван Петров</p>
+                            <p class="text-sm text-blue-200">София</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-blue-100 mb-6">"За 10 минути получих одобрение за потребителски кредит. Без опашки, без чакане. Бъдещето на банкирането е тук!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-bank-600 rounded-full flex items-center justify-center text-white font-bold">МГ</div>
+                        <div>
+                            <p class="font-semibold text-white">Мария Георгиева</p>
+                            <p class="text-sm text-blue-200">Пловдив</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+                    <div class="flex items-center space-x-1 mb-4">
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-bank-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-blue-100 mb-6">"Рефинансирах три кредита в един с много по-ниска лихва. AI консултантът изчисли всичко и ми спести 200 лв. месечно!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-bank-600 rounded-full flex items-center justify-center text-white font-bold">СД</div>
+                        <div>
+                            <p class="font-semibold text-white">Стефан Димитров</p>
+                            <p class="text-sm text-blue-200">Варна</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-bank-600 font-semibold text-sm uppercase tracking-wider">Въпроси</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mt-4">Често задавани въпроси</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                    <button @click="activeFaq = activeFaq === 1 ? null : 1" class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">Колко време отнема одобрението на кредит?</span>
+                        <svg :class="activeFaq === 1 ? 'rotate-180' : ''" class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="activeFaq === 1" x-cloak class="px-6 pb-5">
+                        <p class="text-gray-600">За потребителски кредити одобрението е до 24 часа. При ипотечни кредити процесът отнема 5-10 работни дни поради необходимостта от правна проверка на имота. AI консултантът ще ви информира за точните срокове според вашия случай.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                    <button @click="activeFaq = activeFaq === 2 ? null : 2" class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">Какви документи са необходими?</span>
+                        <svg :class="activeFaq === 2 ? 'rotate-180' : ''" class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="activeFaq === 2" x-cloak class="px-6 pb-5">
+                        <p class="text-gray-600">Основните документи са: лична карта, служебна бележка за доход (или данъчна декларация за самоосигуряващи се) и банково извлечение за последните 3 месеца. За ипотечен кредит са нужни и документи за имота.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                    <button @click="activeFaq = activeFaq === 3 ? null : 3" class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">Има ли скрити такси?</span>
+                        <svg :class="activeFaq === 3 ? 'rotate-180' : ''" class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="activeFaq === 3" x-cloak class="px-6 pb-5">
+                        <p class="text-gray-600">Не! Ние вярваме в пълна прозрачност. Всички такси са включени в ГПР (годишен процент на разходите), който ви показваме предварително. Няма скрити комисиони или изненади.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                    <button @click="activeFaq = activeFaq === 4 ? null : 4" class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">Мога ли да погасявам кредита предсрочно?</span>
+                        <svg :class="activeFaq === 4 ? 'rotate-180' : ''" class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="activeFaq === 4" x-cloak class="px-6 pb-5">
+                        <p class="text-gray-600">Да, можете да погасите кредита предсрочно по всяко време. През първата година таксата е 1% от остатъка, а след това - без такса. Частични погасявания са възможни без допълнителни разходи.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                    <button @click="activeFaq = activeFaq === 5 ? null : 5" class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-gray-900">Безопасен ли е AI консултантът?</span>
+                        <svg :class="activeFaq === 5 ? 'rotate-180' : ''" class="w-5 h-5 text-gray-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div x-show="activeFaq === 5" x-cloak class="px-6 pb-5">
+                        <p class="text-gray-600">Абсолютно! Използваме банково ниво на криптиране (SSL/TLS) за всички комуникации. Вашите данни се съхраняват защитено и никога не се споделят с трети страни без ваше съгласие.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-bank-700 to-bank-900 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="grid lg:grid-cols-2">
+                    <!-- Left Content -->
+                    <div class="p-12 lg:p-16">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Готови сте да започнете?</h2>
+                        <p class="text-xl text-blue-200 mb-8">Свържете се с нашия AI консултант и получете персонализирана оферта за минути.</p>
+
+                        <div class="space-y-6 mb-10">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-200">Телефон</p>
+                                    <p class="text-lg font-semibold text-white">0800 123 456</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-200">Имейл</p>
+                                    <p class="text-lg font-semibold text-white">info@kreditplus.bg</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-200">Адрес</p>
+                                    <p class="text-lg font-semibold text-white">бул. Витоша 100, София</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button @click="chatOpen = true" class="px-8 py-4 bg-white text-bank-800 font-semibold rounded-xl hover:bg-gray-100 transition-colors inline-flex items-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                            <span>Започни чат с AI</span>
+                        </button>
+                    </div>
+
+                    <!-- Right Content - Contact Form -->
+                    <div class="bg-white p-12 lg:p-16">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Изпратете запитване</h3>
+                        <form class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Име</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-bank-500 focus:border-transparent transition-all" placeholder="Вашето име">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Телефон</label>
+                                <input type="tel" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-bank-500 focus:border-transparent transition-all" placeholder="+359 xxx xxx xxx">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Имейл</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-bank-500 focus:border-transparent transition-all" placeholder="email@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Съобщение</label>
+                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-bank-500 focus:border-transparent transition-all resize-none" placeholder="Как можем да ви помогнем?"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-bank-600 text-white font-semibold rounded-xl hover:bg-bank-700 transition-colors">
+                                Изпрати запитване
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-gray-100 mt-8">
-        <div class="max-w-6xl mx-auto px-4 py-6">
-            <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
-                <div class="flex items-center space-x-4">
-                    <span class="text-sm text-gray-500">© 2024 AI Банков Консултант</span>
-                    <span class="text-gray-300">|</span>
-                    <a href="#" class="text-sm text-gray-500 hover:text-bank-secondary">Условия за ползване</a>
-                    <a href="#" class="text-sm text-gray-500 hover:text-bank-secondary">Поверителност</a>
+    <footer class="bg-bank-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Column 1 -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-bank-800" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7v2h20V7L12 2zm0 2.5L18.5 7h-13L12 4.5zM4 11v8h2v-8H4zm14 0v8h2v-8h-2zm-7 0v8h2v-8h-2zm-3.5 0v8h2v-8h-2zm7 0v8h2v-8h-2zM2 21h20v2H2v-2z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold">КредитПлюс</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Вашият доверен партньор за всички кредитни нужди. Използваме AI технологии за по-добро обслужване.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
                 </div>
-                <div class="flex items-center space-x-2">
-                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                    </svg>
-                    <span class="text-sm text-gray-500">Защитена връзка SSL</span>
+
+                <!-- Column 2 -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-6">Продукти</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Потребителски кредит</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Ипотечен кредит</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Автокредит</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Бизнес кредит</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Кредитна карта</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Рефинансиране</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-6">Компания</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">За нас</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Кариери</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Новини</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Партньори</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Клонове</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-6">Правна информация</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Общи условия</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Политика за поверителност</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Бисквитки</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">GDPR</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Жалби и оплаквания</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">&copy; 2024 КредитПлюс. Всички права запазени.</p>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span class="text-sm text-gray-400">SSL защита</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span class="text-sm text-gray-400">БНБ лиценз</span>
+                    </div>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Calculator Modal -->
-    <div x-show="showCalculator" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" @click.self="showCalculator = false">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 transform transition-all" @click.stop>
-            <div class="flex items-center justify-between mb-6">
-                <h3 class="text-xl font-bold text-gray-800">Кредитен Калкулатор</h3>
-                <button @click="showCalculator = false" class="p-2 hover:bg-gray-100 rounded-lg">
-                    <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
+    <!-- Floating Chat Widget -->
+    <div class="fixed bottom-6 right-6 z-50" x-data="{ unread: 1 }">
+        <!-- Chat Window -->
+        <div x-show="chatOpen" x-cloak
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 scale-90 translate-y-4"
+             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+             x-transition:leave-end="opacity-0 scale-90 translate-y-4"
+             class="absolute bottom-20 right-0 w-96 bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+
+            <!-- Chat Header -->
+            <div class="bg-gradient-to-r from-bank-700 to-bank-800 p-5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="relative">
+                            <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6 text-bank-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white">Мария - AI Консултант</h4>
+                            <p class="text-sm text-green-300">Онлайн</p>
+                        </div>
+                    </div>
+                    <button @click="chatOpen = false" class="p-2 hover:bg-white/10 rounded-lg transition-colors">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Сума на кредита (лв.)</label>
-                    <input type="number" x-model="calcAmount" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-bank-secondary focus:border-transparent" placeholder="10000">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Срок (месеци)</label>
-                    <input type="number" x-model="calcMonths" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-bank-secondary focus:border-transparent" placeholder="24">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Годишна лихва (%)</label>
-                    <input type="number" x-model="calcRate" step="0.1" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-bank-secondary focus:border-transparent" placeholder="7.5">
-                </div>
-
-                <button @click="calculateLoan()" class="w-full py-3 bg-bank-secondary text-white rounded-xl font-medium hover:bg-bank-primary transition-colors">
-                    Изчисли
-                </button>
-
-                <div x-show="monthlyPayment" class="mt-4 p-4 bg-bank-light rounded-xl">
-                    <div class="text-center">
-                        <p class="text-sm text-gray-600">Месечна вноска</p>
-                        <p class="text-3xl font-bold text-bank-primary" x-text="monthlyPayment + ' лв.'"></p>
-                        <p class="text-sm text-gray-500 mt-2">Обща сума: <span x-text="totalAmount + ' лв.'"></span></p>
+            <!-- Chat Messages -->
+            <div class="h-80 overflow-y-auto p-5 space-y-4 bg-gray-50">
+                <div class="flex justify-start">
+                    <div class="bg-white rounded-2xl rounded-tl-md px-4 py-3 shadow-sm max-w-[85%]">
+                        <p class="text-sm text-gray-700">Здравейте! Аз съм Мария, вашият AI банков консултант. Как мога да ви помогна днес?</p>
+                        <span class="text-xs text-gray-400 mt-1 block">14:30</span>
                     </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button class="px-4 py-2 bg-white border border-bank-200 text-bank-700 rounded-full text-sm font-medium hover:bg-bank-50 transition-colors">Потребителски кредит</button>
+                    <button class="px-4 py-2 bg-white border border-bank-200 text-bank-700 rounded-full text-sm font-medium hover:bg-bank-50 transition-colors">Ипотечен кредит</button>
+                    <button class="px-4 py-2 bg-white border border-bank-200 text-bank-700 rounded-full text-sm font-medium hover:bg-bank-50 transition-colors">Автокредит</button>
+                    <button class="px-4 py-2 bg-white border border-bank-200 text-bank-700 rounded-full text-sm font-medium hover:bg-bank-50 transition-colors">Кредитен калкулатор</button>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="p-4 bg-white border-t">
+                <div class="flex items-center space-x-3">
+                    <input type="text" placeholder="Напишете съобщение..." class="flex-1 px-4 py-3 bg-gray-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bank-500">
+                    <button class="p-3 bg-bank-600 text-white rounded-xl hover:bg-bank-700 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
+
+        <!-- Chat Toggle Button -->
+        <button @click="chatOpen = !chatOpen; unread = 0"
+                class="w-16 h-16 bg-gradient-to-r from-bank-600 to-bank-700 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform group">
+            <svg x-show="!chatOpen" class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+            <svg x-show="chatOpen" class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+
+            <!-- Unread Badge -->
+            <span x-show="unread > 0 && !chatOpen" class="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center animate-bounce">
+                1
+            </span>
+        </button>
     </div>
 
-    <script>
-        function bankConsultant() {
-            return {
-                messages: [],
-                userInput: '',
-                isTyping: false,
-                quickActions: [],
-                currentStep: 0,
-                selectedCredit: null,
-                showCalculator: false,
-                calcAmount: 10000,
-                calcMonths: 24,
-                calcRate: 7.5,
-                monthlyPayment: null,
-                totalAmount: null,
-
-                creditTypes: [
-                    {
-                        name: 'Потребителски кредит',
-                        rate: 'от 6.9% годишно',
-                        icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>'
-                    },
-                    {
-                        name: 'Ипотечен кредит',
-                        rate: 'от 2.9% годишно',
-                        icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>'
-                    },
-                    {
-                        name: 'Автокредит',
-                        rate: 'от 4.5% годишно',
-                        icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'
-                    },
-                    {
-                        name: 'Бизнес кредит',
-                        rate: 'от 5.5% годишно',
-                        icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>'
-                    },
-                    {
-                        name: 'Кредитна карта',
-                        rate: 'до 45 дни без лихва',
-                        icon: '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>'
-                    }
-                ],
-
-                steps: [
-                    'Избор на кредит',
-                    'Лични данни',
-                    'Финансова информация',
-                    'Документи',
-                    'Преглед и одобрение'
-                ],
-
-                init() {
-                    setTimeout(() => {
-                        this.addBotMessage('Здравейте! 👋 Аз съм Мария, вашият AI банков консултант.\n\nЩе ви помогна да намерите най-подходящия кредит за вашите нужди. Процесът е лесен и отнема само няколко минути.\n\nКакъв тип кредит ви интересува?');
-                        this.quickActions = ['Потребителски кредит', 'Ипотечен кредит', 'Автокредит', 'Кредитен калкулатор'];
-                    }, 500);
-                },
-
-                getCurrentTime() {
-                    return new Date().toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit' });
-                },
-
-                addBotMessage(text) {
-                    this.isTyping = true;
-                    setTimeout(() => {
-                        this.isTyping = false;
-                        this.messages.push({
-                            sender: 'bot',
-                            text: text,
-                            time: this.getCurrentTime()
-                        });
-                        this.$nextTick(() => {
-                            this.scrollToBottom();
-                        });
-                    }, 1000 + Math.random() * 500);
-                },
-
-                addUserMessage(text) {
-                    this.messages.push({
-                        sender: 'user',
-                        text: text,
-                        time: this.getCurrentTime()
-                    });
-                    this.$nextTick(() => {
-                        this.scrollToBottom();
-                    });
-                },
-
-                scrollToBottom() {
-                    const container = this.$refs.chatMessages;
-                    if (container) {
-                        container.scrollTop = container.scrollHeight;
-                    }
-                },
-
-                sendMessage() {
-                    if (!this.userInput.trim() || this.isTyping) return;
-
-                    const message = this.userInput.trim();
-                    this.addUserMessage(message);
-                    this.userInput = '';
-                    this.quickActions = [];
-
-                    this.processUserMessage(message);
-                },
-
-                handleQuickAction(action) {
-                    this.addUserMessage(action);
-                    this.quickActions = [];
-
-                    if (action === 'Кредитен калкулатор') {
-                        this.showCalculator = true;
-                        this.addBotMessage('Отворих кредитния калкулатор за вас. Въведете желаната сума, срок и лихвен процент, за да изчислите месечната вноска.');
-                        return;
-                    }
-
-                    this.processUserMessage(action);
-                },
-
-                selectCreditType(credit) {
-                    this.selectedCredit = credit;
-                    this.addUserMessage(`Интересувам се от ${credit.name}`);
-                    this.quickActions = [];
-                    this.currentStep = 1;
-
-                    setTimeout(() => {
-                        this.addBotMessage(`Отлично! ${credit.name} е чудесен избор. Нашите условия са:\n\n• Лихвен процент: ${credit.rate}\n• Срок: до 120 месеца\n• Сума: от 500 до 100,000 лв.\n\nЗа да продължим, ще се нуждая от малко информация за вас. Моля, кажете ми:\n\nКакъв е вашият месечен доход?`);
-                        this.quickActions = ['Под 1000 лв.', '1000-2000 лв.', '2000-3500 лв.', 'Над 3500 лв.'];
-                    }, 500);
-                },
-
-                processUserMessage(message) {
-                    const lowerMessage = message.toLowerCase();
-
-                    // Credit type selection
-                    if (lowerMessage.includes('потребителски')) {
-                        this.selectedCredit = this.creditTypes[0];
-                        this.currentStep = 1;
-                        this.addBotMessage('Потребителският кредит е идеален за покриване на текущи нужди, покупки или непредвидени разходи.\n\n✓ Сума: от 500 до 50,000 лв.\n✓ Срок: от 3 до 84 месеца\n✓ Лихва: от 6.9% годишно\n✓ Без обезпечение\n\nКаква сума ви интересува?');
-                        this.quickActions = ['5,000 лв.', '10,000 лв.', '20,000 лв.', 'Друга сума'];
-                    }
-                    else if (lowerMessage.includes('ипотечен') || lowerMessage.includes('жилищен')) {
-                        this.selectedCredit = this.creditTypes[1];
-                        this.currentStep = 1;
-                        this.addBotMessage('Ипотечният кредит е перфектен за покупка на имот или рефинансиране.\n\n✓ Сума: от 10,000 до 500,000 лв.\n✓ Срок: до 35 години\n✓ Лихва: от 2.9% годишно\n✓ Финансиране: до 85% от стойността\n\nКакъв тип имот планирате да закупите?');
-                        this.quickActions = ['Апартамент', 'Къща', 'Парцел', 'Рефинансиране'];
-                    }
-                    else if (lowerMessage.includes('авто') || lowerMessage.includes('кола') || lowerMessage.includes('автомобил')) {
-                        this.selectedCredit = this.creditTypes[2];
-                        this.currentStep = 1;
-                        this.addBotMessage('Автокредитът ви помага да станете собственик на автомобил бързо и лесно.\n\n✓ Сума: от 2,000 до 100,000 лв.\n✓ Срок: до 96 месеца\n✓ Лихва: от 4.5% годишно\n✓ Самоучастие: от 10%\n\nНов или употребяван автомобил търсите?');
-                        this.quickActions = ['Нов автомобил', 'Употребяван', 'Още не съм решил'];
-                    }
-                    else if (lowerMessage.includes('бизнес') || lowerMessage.includes('фирмен')) {
-                        this.selectedCredit = this.creditTypes[3];
-                        this.currentStep = 1;
-                        this.addBotMessage('Бизнес кредитът е създаден да подкрепи развитието на вашия бизнес.\n\n✓ Сума: от 5,000 до 500,000 лв.\n✓ Срок: до 120 месеца\n✓ Лихва: от 5.5% годишно\n✓ Гратисен период: до 6 месеца\n\nКаква е целта на кредита?');
-                        this.quickActions = ['Оборотни средства', 'Инвестиции', 'Оборудване', 'Разширяване'];
-                    }
-                    else if (lowerMessage.includes('карт')) {
-                        this.selectedCredit = this.creditTypes[4];
-                        this.currentStep = 1;
-                        this.addBotMessage('Кредитната карта ви дава гъвкавост и свобода при плащанията.\n\n✓ Лимит: до 30,000 лв.\n✓ Без лихва: до 45 дни\n✓ Кешбек: до 2%\n✓ Застраховка: включена\n\nКакъв лимит би ви бил полезен?');
-                        this.quickActions = ['До 5,000 лв.', 'До 15,000 лв.', 'До 30,000 лв.'];
-                    }
-                    // Income questions
-                    else if (lowerMessage.includes('1000') || lowerMessage.includes('2000') || lowerMessage.includes('3500') || lowerMessage.includes('доход')) {
-                        this.currentStep = 2;
-                        this.addBotMessage('Благодаря за информацията! 📋\n\nСега ще проверя какви опции са налични за вас. Имате ли други активни кредити в момента?');
-                        this.quickActions = ['Не, нямам', 'Да, един кредит', 'Да, няколко кредита'];
-                    }
-                    // Active credits
-                    else if (lowerMessage.includes('нямам') || lowerMessage.includes('един кредит') || lowerMessage.includes('няколко')) {
-                        this.currentStep = 3;
-                        this.addBotMessage('Отлично! Въз основа на предоставената информация, мога да ви предложа следните варианти:\n\n🌟 Препоръчан вариант:\nСума: 15,000 лв.\nМесечна вноска: 285 лв.\nСрок: 60 месеца\nГПР: 8.2%\n\nЖелаете ли да продължите с кандидатстването?');
-                        this.quickActions = ['Да, продължавам', 'Искам друга сума', 'Имам въпроси'];
-                    }
-                    // Continue application
-                    else if (lowerMessage.includes('продължавам') || lowerMessage.includes('да,')) {
-                        this.currentStep = 4;
-                        this.addBotMessage('Чудесно! 🎉 За да финализираме заявката, ще са необходими следните документи:\n\n📄 Лична карта\n📄 Служебна бележка за доход (или данъчна декларация)\n📄 Банково извлечение (последните 3 месеца)\n\nМожете да ги качите директно тук или да ги представите в най-близкия клон.\n\nКак бихте искали да продължите?');
-                        this.quickActions = ['Качване онлайн', 'Посещение в клон', 'Обаждане от консултант'];
-                    }
-                    // Questions
-                    else if (lowerMessage.includes('въпрос') || lowerMessage.includes('питам')) {
-                        this.addBotMessage('Разбира се! Готова съм да отговоря на всички ваши въпроси. Какво бихте искали да знаете?\n\nЧести въпроси:\n• Колко време отнема одобрението?\n• Какви са таксите?\n• Мога ли да погасявам предсрочно?\n• Какво става при закъснение?');
-                        this.quickActions = ['Време за одобрение', 'Такси и комисиони', 'Предсрочно погасяване', 'Друг въпрос'];
-                    }
-                    // Approval time
-                    else if (lowerMessage.includes('време') || lowerMessage.includes('одобрение') || lowerMessage.includes('колко бързо')) {
-                        this.addBotMessage('Процесът по одобрение е максимално бърз:\n\n⏱️ Онлайн заявка: до 24 часа\n⏱️ В офис: до 2 часа при пълна документация\n⏱️ Превод на средствата: веднага след подписване\n\nПри ипотечен кредит срокът е 5-10 работни дни поради правна проверка на имота.');
-                        this.quickActions = ['Продължи с кандидатстване', 'Друг въпрос'];
-                    }
-                    // Fees
-                    else if (lowerMessage.includes('такс') || lowerMessage.includes('комисион')) {
-                        this.addBotMessage('Ние вярваме в прозрачността. Ето всички такси:\n\n💰 Такса за разглеждане: 0 лв.\n💰 Такса за одобрение: 0.5% еднократно\n💰 Месечна такса: 0 лв.\n💰 Предсрочно погасяване: 1% (само през първата година)\n\nВсички такси са включени в ГПР, който показвам.');
-                        this.quickActions = ['Разбрах, продължавам', 'Друг въпрос'];
-                    }
-                    // Early repayment
-                    else if (lowerMessage.includes('предсрочно') || lowerMessage.includes('погас')) {
-                        this.addBotMessage('Да, можете да погасите кредита предсрочно по всяко време!\n\n✓ През първата година: 1% от остатъка\n✓ След първата година: без такса\n✓ Частично погасяване: възможно без такса\n\nПрепоръчвам частични погасявания - те намаляват лихвата значително.');
-                        this.quickActions = ['Продължи с кандидатстване', 'Друг въпрос'];
-                    }
-                    // Default response
-                    else {
-                        this.addBotMessage('Благодаря за съобщението! За да ви помогна по най-добрия начин, моля изберете от опциите по-долу или ми кажете конкретно какво ви интересува.');
-                        this.quickActions = ['Потребителски кредит', 'Ипотечен кредит', 'Автокредит', 'Бизнес кредит', 'Кредитна карта'];
-                    }
-                },
-
-                calculateLoan() {
-                    const principal = parseFloat(this.calcAmount);
-                    const months = parseInt(this.calcMonths);
-                    const annualRate = parseFloat(this.calcRate);
-
-                    if (principal && months && annualRate) {
-                        const monthlyRate = annualRate / 100 / 12;
-                        const payment = principal * (monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
-
-                        this.monthlyPayment = payment.toFixed(2);
-                        this.totalAmount = (payment * months).toFixed(2);
-                    }
-                },
-
-                resetChat() {
-                    this.messages = [];
-                    this.currentStep = 0;
-                    this.selectedCredit = null;
-                    this.quickActions = [];
-
-                    setTimeout(() => {
-                        this.addBotMessage('Здравейте отново! 👋 Как мога да ви помогна днес?\n\nИзберете тип кредит или ми задайте въпрос.');
-                        this.quickActions = ['Потребителски кредит', 'Ипотечен кредит', 'Автокредит', 'Кредитен калкулатор'];
-                    }, 300);
-                }
-            }
-        }
-    </script>
 </body>
 </html>
