@@ -4,8 +4,9 @@
   Items marked with the yellow "verify" highlight were inferred from documents and
   public sources and should be confirmed or corrected:
     - AI Technologies EOOD start year (inferred from the company registration number)
+    - Information Services JSC dates and exact title (the role is listed second so it
+      stays prominent; move it if the dates require a different order)
     - TESSA start date and exact job title (inferred from when shared work files appeared)
-    - Information Services JSC dates and exact title
     - Degree programme name and years at D. A. Tsenov Academy of Economics
     - Contact phone and e-mail (taken from the AI Technologies price-offer letterhead)
   To export a PDF: open this file in a browser and use Print > Save as PDF (A4, no margins).
@@ -51,10 +52,10 @@
   .contact span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: 1px; }
 
   /* Layout */
-  .grid { display: grid; grid-template-columns: 1fr 54mm; gap: 0 9mm; }
+  .grid { display: grid; grid-template-columns: 1fr 56mm; gap: 0 9mm; }
   h2 {
     font-size: 9pt; text-transform: uppercase; letter-spacing: 1.4px; color: var(--accent);
-    margin: 9px 0 5px; padding-bottom: 3px; border-bottom: 1px solid var(--line);
+    margin: 8px 0 5px; padding-bottom: 3px; border-bottom: 1px solid var(--line);
   }
   h2:first-child { margin-top: 0; }
   p { margin: 0 0 6px; }
@@ -70,10 +71,9 @@
   .job li::marker { color: var(--accent); }
 
   /* Sidebar */
-  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
-  .tag { background: var(--accent-soft); color: var(--accent); border-radius: 3px; padding: 1.5px 7px; font-size: 8.7pt; }
-  .skill-group { margin-bottom: 7px; }
-  .skill-group b { display: block; font-size: 9.1pt; margin-bottom: 3px; }
+  .block { margin-bottom: 7px; }
+  .block b { display: block; font-size: 9.1pt; margin-bottom: 1px; }
+  .block p { margin: 0; color: var(--ink); font-size: 9pt; }
   .edu { margin-bottom: 8px; }
   .edu b { display: block; }
   .edu span { color: var(--muted); font-size: 9.2pt; }
@@ -100,12 +100,11 @@
 
   <header>
     <h1>Ivan Mandinski</h1>
-    <p class="headline">Web Developer (WordPress · PHP · JavaScript) &nbsp;|&nbsp; Founder &amp; Managing Director, AI Technologies EOOD</p>
+    <p class="headline">Manager &nbsp;|&nbsp; Public-sector projects, EU-funded programmes and digitalisation</p>
     <div class="contact">
       <span>Pleven, Bulgaria</span>
       <span><a href="mailto:contact@pixoriq.com" class="verify">contact@pixoriq.com</a></span>
       <span><a href="tel:+359876808803" class="verify">+359 876 808 803</a></span>
-      <span><a href="https://github.com/ivanmandinski">github.com/ivanmandinski</a></span>
     </div>
   </header>
 
@@ -113,14 +112,15 @@
     <main>
       <h2>Profile</h2>
       <p>
-        Web developer and IT entrepreneur with 10+ years of experience building WordPress websites, custom
-        plugins and performance-tuned front ends for clients in Bulgaria and the United States. Founder of
-        AI Technologies EOOD, delivering websites, technical specifications and technology projects for
-        public-sector clients under EU-funded programmes. Comfortable owning a project end to end, from
-        scoping and pricing to hand-over and long-term support.
+        Manager with experience across the public sector, EU-funded programmes and digital services.
+        Headed the Pleven branch of Information Services JSC, the state-owned national system integrator
+        serving Bulgaria's public administration, and founded AI Technologies EOOD, which delivers technology
+        projects for municipalities, schools and local action groups under Interreg and national programmes.
+        Member of the Pleven Chamber of Commerce and Industry. Experienced in project applications,
+        procurement-compliant offers and contracts, and work with institutional partners.
       </p>
 
-      <h2>Experience</h2>
+      <h2>Professional experience</h2>
 
       <div class="job">
         <div class="job-head">
@@ -131,11 +131,27 @@
           <div class="job-dates"><span class="verify">2025</span> – Present</div>
         </div>
         <ul>
-          <li>Founded and run an IT services company delivering websites, digital solutions and technology projects, mostly for public-sector and non-profit clients under EU-funded programmes.</li>
-          <li>Contracted by the Local Action Group Gulyantsi–Pleven to build and maintain its official website under Bulgaria's Strategic Plan for Agriculture and Rural Development 2023–2027 (2026).</li>
-          <li>Prepared technical and price proposals under Interreg VI-A Romania–Bulgaria project ROBG00326 for Hristo Smirnenski Secondary School, Gulyantsi: three prefabricated outdoor classrooms (EUR 36k) and a 50-camera IP video-surveillance system (Hikvision NVRs, PoE network, 24 TB storage).</li>
-          <li>Contributed to the school's Interreg application in the Jems system: project description, partner roles and alignment with EU strategies.</li>
-          <li>Prototyped “KreditPlus”, an AI loan-consultant web app with a chat interface and lead-capture flow (Tailwind CSS, Alpine.js).</li>
+          <li>Founded and manage a company delivering digital solutions and technology projects, primarily for municipalities, schools, local action groups and non-profit organisations under EU-funded programmes.</li>
+          <li>Contracted by the Local Action Group Gulyantsi–Pleven to build and maintain its official website under Bulgaria's Strategic Plan for Agriculture and Rural Development 2023–2027, following the programme's publicity and reporting rules (2026).</li>
+          <li>Prepared compliant technical and price proposals for Hristo Smirnenski Secondary School, Gulyantsi, under Interreg VI-A Romania–Bulgaria project ROBG00326: outdoor educational spaces (EUR 36k) and a 50-camera school video-surveillance system, including specifications and warranty terms.</li>
+          <li>Contributed to the school's Interreg application in the Jems system: project description, partner roles and alignment with the EU Strategy for the Danube Region and Territorial Agenda 2030.</li>
+          <li>Responsible for pricing, contracts, partner companies and hand-over documentation; developed “KreditPlus”, a prototype AI consultation assistant with a chat interface.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div>
+            <div class="job-title"><span class="verify">Head of Pleven Branch</span></div>
+            <div class="job-org">Information Services JSC (state-owned national system integrator) · Pleven, Bulgaria</div>
+          </div>
+          <div class="job-dates"><span class="verify">[start] – [end]</span></div>
+        </div>
+        <ul>
+          <li>Headed the regional branch of the company that builds and operates information systems for Bulgaria's state administration.</li>
+          <li>Served public institutions and businesses in the Pleven region, including qualified electronic signature (StampIT) and e-government services.</li>
+          <li>Represented the company before regional institutions and partners; managed the branch's day-to-day operations and client relations.</li>
+          <li>Led community initiatives on behalf of the company, including a donation of IT equipment to the Pleven Society of War Invalids.</li>
         </ul>
       </div>
 
@@ -148,73 +164,48 @@
           <div class="job-dates"><span class="verify">Dec 2024</span> – Present</div>
         </div>
         <ul>
-          <li>Develop, test and maintain WordPress websites for the agency's US clients across Pennsylvania, Virginia and the Washington DC area.</li>
-          <li>Handle website QA, small jobs and out-of-scope client requests, tracking scope and effort for billing.</li>
+          <li>Develop and maintain websites for the clients of a US marketing and technology agency in a distributed international team; handle QA and change requests within agreed scope.</li>
         </ul>
       </div>
 
       <div class="job">
         <div class="job-head">
           <div>
-            <div class="job-title">Freelance Web Developer</div>
+            <div class="job-title">Web Developer and Digital Consultant (freelance)</div>
             <div class="job-org">Independent (IM Studio) · Pleven, Bulgaria and remote</div>
           </div>
           <div class="job-dates">2015 – Present</div>
         </div>
         <ul>
-          <li>Design and build WordPress websites for small businesses and organisations, from proposal through launch, hosting and maintenance.</li>
-          <li>Custom plugin development, e.g. “AskMe Extended” (2025): PHP plugin with admin settings, REST API endpoints and a JavaScript front end.</li>
-          <li>Performance and security work, e.g. sifsof.com (2026): Google PageSpeed from 57 to 90+, 10,000+ spam comments removed, spam sign-ups blocked; SEO reporting with Google Search Console.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head">
-          <div>
-            <div class="job-title"><span class="verify">Head of Pleven Branch</span></div>
-            <div class="job-org">Information Services JSC · Pleven, Bulgaria</div>
-          </div>
-          <div class="job-dates"><span class="verify">[start] – [end]</span></div>
-        </div>
-        <ul>
-          <li>Headed the regional branch of Bulgaria's state-owned national system integrator for public administration, serving public-sector and business clients (incl. StampIT qualified electronic signatures).</li>
-          <li>Represented the company in regional community initiatives, e.g. donating IT equipment to the Pleven Society of War Invalids.</li>
+          <li>Deliver websites, performance and security improvements and online-presence advice to small businesses and organisations; e.g. raised a client site's Google PageSpeed score from 57 to 90+ (2026).</li>
+          <li>Custom WordPress development, user documentation and localisation.</li>
         </ul>
       </div>
     </main>
 
     <aside>
-      <h2>Skills</h2>
-      <div class="skill-group">
-        <b>Web development</b>
-        <div class="tags">
-          <span class="tag">WordPress</span><span class="tag">PHP</span><span class="tag">JavaScript</span>
-          <span class="tag">HTML5 / CSS3</span><span class="tag">Tailwind CSS</span><span class="tag">Alpine.js</span>
-          <span class="tag">REST APIs</span><span class="tag">MySQL</span><span class="tag">Git / GitHub</span>
-        </div>
+      <h2>Memberships &amp; community</h2>
+      <ul>
+        <li>Member, Pleven Chamber of Commerce and Industry (BCCI Pleven)</li>
+        <li>Community initiatives in Pleven, including IT equipment donations to the Society of War Invalids</li>
+      </ul>
+
+      <h2>Core competences</h2>
+      <div class="block">
+        <b>EU-funded projects</b>
+        <p>Preparation and delivery under Interreg VI-A Romania–Bulgaria (Jems), the Strategic Plan for Agriculture and Rural Development 2023–2027 and the Recovery and Resilience Plan</p>
       </div>
-      <div class="skill-group">
-        <b>Performance, SEO &amp; security</b>
-        <div class="tags">
-          <span class="tag">Core Web Vitals</span><span class="tag">PageSpeed optimisation</span>
-          <span class="tag">Google Search Console</span><span class="tag">On-page SEO</span>
-          <span class="tag">Spam &amp; hardening</span><span class="tag">Hosting &amp; DNS</span>
-        </div>
+      <div class="block">
+        <b>Procurement and contracting</b>
+        <p>Compliant offers, technical specifications, pricing, contracts, warranty terms and hand-over documentation</p>
       </div>
-      <div class="skill-group">
-        <b>Projects &amp; business</b>
-        <div class="tags">
-          <span class="tag">EU-funded projects</span><span class="tag">Interreg / Jems</span>
-          <span class="tag">Tenders &amp; pricing</span><span class="tag">Technical specifications</span>
-          <span class="tag">Client management</span>
-        </div>
+      <div class="block">
+        <b>Management</b>
+        <p>Branch and company management, partner coordination, client and institutional relations, public communication</p>
       </div>
-      <div class="skill-group">
-        <b>Systems &amp; AI</b>
-        <div class="tags">
-          <span class="tag">AI chat interfaces</span><span class="tag">AI-assisted development</span>
-          <span class="tag">IP video surveillance</span><span class="tag">PoE networking</span>
-        </div>
+      <div class="block">
+        <b>Digital skills</b>
+        <p>Web development (WordPress, PHP, JavaScript, HTML/CSS), e-government tools and qualified electronic signatures, website performance and SEO analytics, AI tools, Google Workspace and MS Office</p>
       </div>
 
       <h2>Education</h2>
@@ -235,8 +226,8 @@
 
       <h2>Links</h2>
       <ul>
-        <li>GitHub: github.com/ivanmandinski</li>
-        <li>Portfolio and references available on request</li>
+        <li>github.com/ivanmandinski</li>
+        <li>References available on request</li>
       </ul>
     </aside>
   </div>
